@@ -7,6 +7,8 @@
   <link rel="stylesheet" href="/styles/home.css">
   <script src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>
   <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/styles/navbar.css">
 </head>
 <body>
   <%- include('partials/navbar') %>
@@ -20,7 +22,7 @@
           <div id="<%= section %>Chart" class="chart"></div>
           <div class="chart-button">
             <a 
-              href="<%= section === 'overall' ? '/survey' : `/survey?section=${section}` %>" 
+              href="<%= section === 'overall' ? '/checkin' : `/checkin?section=${section}` %>" 
               class="btn">
               Take <%= section.charAt(0).toUpperCase() + section.slice(1) %> Survey
             </a>
