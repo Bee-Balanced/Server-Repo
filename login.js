@@ -1,8 +1,12 @@
 // login.js - handles POST login logic and session setup
 import bcrypt from "bcrypt";
 import db from "./db.js";
+import { ensureEmailVerificationColumns } from "./verification.js";
 
 const INVALID_LOGIN_MSG = "Invalid email or password. Please try again.";
+// Valid bcrypt hash for a throwaway string used to normalize timing on missing users.
+const DUMMY_BCRYPT_HASH =
+  "$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy";
 
 export async function handleLogin(req, res) {
   const { email, password } = req.body;
@@ -14,6 +18,7 @@ export async function handleLogin(req, res) {
   let conn;
 
   try {
+    await ensureEmailVerificationColumns();
     conn = await db.getConnection();
 
     // Query the database for the user
@@ -24,7 +29,7 @@ export async function handleLogin(req, res) {
 
     if (rows.length === 0) {
       // Fake hash check for security
-      await bcrypt.compare(password, "$2b$10$invalidsalt12345678901234567890");
+      await bcrypt.compare(password, DUMMY_BCRYPT_HASH);
       return res.render("login", { error: INVALID_LOGIN_MSG });
     }
 
@@ -41,6 +46,14 @@ export async function handleLogin(req, res) {
       return res.render("login", { error: INVALID_LOGIN_MSG });
     }
 
+    if (!user.email_verified) {
+      return res.render("login", {
+        error: "Please verify your email before logging in.",
+        message: null,
+        verificationEmail: normalizedEmail,
+      });
+    }
+
     // Store user session
     req.session.user = {
       id: user.id,
@@ -50,7 +63,14 @@ export async function handleLogin(req, res) {
       country: user.country,
     };
 
-    res.redirect("/home");
+    req.session.save((saveErr) => {
+      if (saveErr) {
+        console.error("Error saving login session:", saveErr);
+        return res.status(500).send("Internal Server Error");
+      }
+
+      return res.redirect("/home");
+    });
   } catch (err) {
     console.error("Error during login:", err);
     res.status(500).send("Internal Server Error");

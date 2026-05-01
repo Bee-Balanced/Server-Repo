@@ -7,6 +7,8 @@
   <link rel="stylesheet" href="/styles/home.css">
   <script src="https://cdn.plot.ly/plotly-3.0.1.min.js"></script>
   <link rel="icon" href="/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/styles/navbar.css">
 </head>
 <body>
   <%- include('partials/navbar') %>
@@ -20,7 +22,7 @@
           <div id="<%= section %>Chart" class="chart"></div>
           <div class="chart-button">
             <a 
-              href="<%= section === 'overall' ? '/survey' : `/survey?section=${section}` %>" 
+              href="<%= section === 'overall' ? '/checkin' : `/checkin?section=${section}` %>" 
               class="btn">
               Take <%= section.charAt(0).toUpperCase() + section.slice(1) %> Survey
             </a>
@@ -49,7 +51,7 @@
 
         if (!x.length) {
           document.getElementById(chartId).innerHTML = 
-          '<div style="display: flex; justify-content: center; align-items: center; height: 100%; background-color: #cae9f6; border-radius: 8px; border: 2px solid #ffd700; font-size: 24px; font-weight: bold; color: #ffd700; text-align: center; box-sizing: border-box;">No data for the past 2 weeks.</div>';
+          '<div style="display: flex; justify-content: center; align-items: center; height: 100%; background-color: #fdf3bd; border-radius: 8px; border: 2px solid #ffd700; font-size: 24px; font-weight: bold; color: #ffd700; text-align: center; box-sizing: border-box;">No data for the past 2 weeks.</div>';
           return;
         }
         const lastX = x.at(-1);
@@ -77,8 +79,8 @@
             tickfont: { color: '#37AE0F' },
             linecolor: '#37AE0F'
           },
-          plot_bgcolor: '#cae9f6',
-          paper_bgcolor: '#cae9f6',
+          plot_bgcolor: '#fdf3bd',
+          paper_bgcolor: '#fdf3bd',
           images: [{
             source: "/images/bee.gif",
             x: lastX,
