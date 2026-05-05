@@ -5,12 +5,24 @@
      <meta name="viewport" content="width=device-width, initial-scale=1.0">
      <title>Mini Games</title>
      <link rel="icon" href="/favicon.ico" type="image/x-icon">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+     <link rel="stylesheet" href="/styles/navbar.css">
      <script src="/js/phaser.min.js"></script>
      <style>
-         body {
-             margin: 0;
-             font-family: Arial, sans-serif;
-             background-color: #f0f8ff;
+         html {
+           overflow-y: scroll;
+         }
+        
+         html, body {
+              height: 100%;
+              background: linear-gradient(
+                135deg,
+                #fff6c9 0%,
+                #ffb65c 100%
+              ); 
+              margin: 0;
+              font-family: Arial, sans-serif;
+              background-color: #f0f8ff;
          }
          .container {
              padding: 2rem;
@@ -30,20 +42,27 @@
              width: 250px;
              transition: transform 0.2s;
          }
+         .game-card img {
+             width: 110px;
+             height: 110px;
+             object-fit: contain;
+             image-rendering: pixelated;
+             margin-bottom: 0.75rem;
+         }
          .game-card:hover {
              transform: scale(1.05);
          }
          .play-button {
              margin-top: 1rem;
              padding: 0.5rem 1rem;
-             background-color: #4CAF50;
+             background-color: #E88F35;
              color: white;
              border: none;
              border-radius: 8px;
              cursor: pointer;
          }
          .play-button:hover {
-             background-color: #45a049;
+             background-color: #E69A4E;
          }
          #renderDiv {
              display: none;
@@ -86,11 +105,12 @@
          <h1>🎮 Choose a Mini Game</h1>
          <div class="games-grid">
              <div class="game-card <%= totalSurveys < 3 ? 'locked' : '' %>">
-               <h3>🌸 Flower Game</h3>
-               <p>Collect flowers and increase your score.</p>
+               <img src="/images/sprites/dog_happy.png" alt="Happy dog">
+               <h3>🦴 Treat Game</h3>
+               <p>Collect the falling treats and increase your score!</p>
                <% if (totalSurveys < 3) { %>
                  <div class="overlay">
-                   🔒 <br> Take <%= 3 - totalSurveys %> more surveys to unlock
+                   🔒 <br> Do <%= 3 - totalSurveys %> more check-ins to unlock
                  </div>
                <% } else { %>
                  <button class="play-button" onclick="startGame('FlowerGame')">Play</button>
@@ -98,11 +118,12 @@
              </div>
              
              <div class="game-card <%= totalSurveys < 9 ? 'locked' : '' %>">
-               <h3>🕹️ Platform Bee</h3>
-               <p>Jump across platforms and avoid obstacles.</p>
+               <img src="/images/sprites/game_cat.png" alt="Happy cat">
+               <h3>🧶 Platform Cat</h3>
+               <p>Jump across platforms and avoid obstacles. Try to get to the yarn!</p>
                <% if (totalSurveys < 9) { %>
                  <div class="overlay">
-                   🔒 <br> Take <%= 9 - totalSurveys %> more surveys to unlock
+                   🔒 <br> Do <%= 9 - totalSurveys %> more check-ins to unlock
                  </div>
                <% } else { %>
                  <button class="play-button" onclick="startGame('PlatformBee')">Play</button>
@@ -110,11 +131,12 @@
              </div>
              
              <div class="game-card <%= totalSurveys < 15 ? 'locked' : '' %>">
-               <h3>🧹 Maze Game</h3>
-               <p>Find your way out of the maze.</p>
+               <img src="/images/sprites/game_penguin.png" alt="Happy penguin">
+               <h3>🧊 Maze Game</h3>
+               <p>Help the penguin travel safely through the maze to reach the fish!</p>
                <% if (totalSurveys < 15) { %>
                  <div class="overlay">
-                   🔒 <br> Take <%= 15 - totalSurveys %> more surveys to unlock
+                   🔒 <br> Do <%= 15 - totalSurveys %> more check-ins to unlock
                  </div>
                <% } else { %>
                  <button class="play-button" onclick="startGame('MazeGame')">Play</button>
